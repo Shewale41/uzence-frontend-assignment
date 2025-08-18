@@ -10,7 +10,8 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "chromatic": "npx chromatic --project-token=chpt_f4156d92f4cd9d4"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.12",

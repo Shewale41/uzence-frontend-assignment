@@ -1,62 +1,30 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { DataTable } from './DataTable';
+import { DataTable, type Column } from './DataTable';
 
-// Mock data for the stories
-const demoData = [
-  { id: 1, name: 'Alice', age: 24, country: 'USA' },
-  { id: 2, name: 'Bob', age: 30, country: 'Canada' },
-  { id: 3, name: 'Charlie', age: 28, country: 'UK' },
-  { id: 4, name: 'Diana', age: 22, country: 'Germany' },
-  { id: 5, name: 'Eva', age: 35, country: 'Japan' },
+type Row = { id: number; name: string; age: number };
+
+const data: Row[] = [
+  { id: 1, name: 'Alice', age: 30 },
+  { id: 2, name: 'Bob', age: 25 },
 ];
 
-const demoColumns = [
-  { key: 'id', title: 'ID' },
-  { key: 'name', title: 'Name', sortable: true },
-  { key: 'age', title: 'Age', sortable: true },
-  { key: 'country', title: 'Country', sortable: true },
+const columns: Column<Row>[] = [
+  { key: 'name', title: 'Name', dataIndex: 'name', sortable: true },
+  { key: 'age', title: 'Age', dataIndex: 'age', sortable: true },
 ];
 
-const meta: Meta<typeof DataTable> = {
+const meta: Meta<typeof DataTable<Row>> = {
   title: 'Components/DataTable',
   component: DataTable,
-  parameters: {
-    layout: 'padded',
-  },
   tags: ['autodocs'],
 };
 
 export default meta;
-
-type Story = StoryObj<typeof DataTable>;
+type Story = StoryObj<typeof DataTable<Row>>;
 
 export const Default: Story = {
   args: {
-    data: demoData,
-    columns: demoColumns,
-  },
-};
-
-export const Selectable: Story = {
-  args: {
-    data: demoData,
-    columns: demoColumns,
-    selectable: true,
-  },
-};
-
-export const LoadingState: Story = {
-  args: {
-    data: [],
-    columns: demoColumns,
-    loading: true,
-  },
-};
-
-export const EmptyState: Story = {
-  args: {
-    data: [],
-    columns: demoColumns,
-    loading: false,
+    data,
+    columns,
   },
 };
