@@ -1,57 +1,71 @@
-React Component Development Assignment
-This project is a solution to the UI Components assignment for Uzence Design Studio. It features two fully functional and reusable React components: a versatile InputField and a feature-rich DataTable. The project is built with a modern tech stack and a modular architecture to demonstrate a scalable development approach.
+# React Component Development Assignment
 
-📜 Assignment Deliverables
-Two working React components: InputField and DataTable.
+This project is a solution to the UI Components assignment for Uzence Design Studio. It features two fully functional and reusable React components: a versatile `InputField` and a feature-rich `DataTable`. The project is built with a modern tech stack and a modular architecture to demonstrate a scalable development approach.
 
-A simple demo/example usage page (App.tsx).
+### 📜 Assignment Deliverables
 
-Basic documentation for the components using Storybook.
+* Two working React components: `InputField` and `DataTable`.
 
-A clean and well-structured GitHub repository.
+* A simple demo/example usage page (`App.tsx`).
 
-✨ Features
-InputField Component
+* Basic documentation for the components using Storybook.
+
+* A clean and well-structured GitHub repository.
+
+---
+
+## ✨ Features
+
+### `InputField` Component
+
 A flexible and customizable text input component that supports various states and styling variants.
 
-States: disabled, invalid (with an errorMessage).
+* **States:** `disabled`, `invalid` (with an `errorMessage`).
 
-Variants: filled, outlined, ghost.
+* **Variants:** `filled`, `outlined`, `ghost`.
 
-Sizes: small (sm), medium (md), large (lg).
+* **Sizes:** `small` (`sm`), `medium` (`md`), `large` (`lg`).
 
-Optional Features: A clear button and a password visibility toggle.
+* **Optional Features:** A clear button and a password visibility toggle.
 
-Typing: Strongly typed with TypeScript interfaces.
+* **Typing:** Strongly typed with TypeScript interfaces.
 
-DataTable Component
+### `DataTable` Component
+
 A data table component with core functionality to display, sort, and select data.
 
-Core Functionality: Displays tabular data dynamically.
+* **Core Functionality:** Displays tabular data dynamically.
 
-Interactions:
+* **Interactions:**
 
-Column sorting (asc/desc).
+  * Column sorting (asc/desc).
 
-Row selection (single and multiple).
+  * Row selection (single and multiple).
 
-States: Loading state with a spinner and an empty state message.
+* **States:** Loading state with a spinner and an empty state message.
 
-Typing: Generic typing <T> for reusability with any data structure.
+* **Typing:** Generic typing `<T>` for reusability with any data structure.
 
-💻 Tech Stack
-Framework: React
+---
 
-Language: TypeScript
+## 💻 Tech Stack
 
-Styling: Tailwind CSS (using default configuration)
+* **Framework:** [React](https://react.dev/)
 
-Build Tool: Vite
+* **Language:** [TypeScript](https://www.typescriptlang.org/)
 
-Documentation: Storybook
+* **Styling:** [Tailwind CSS](https://tailwindcss.com/) (using default configuration)
 
-📂 Project Structure
+* **Build Tool:** [Vite](https://vitejs.dev/)
+
+* **Documentation:** [Storybook](https://storybook.js.org/)
+
+---
+
+## 📂 Project Structure
+
 The project follows a standard and logical folder structure to keep components, assets, and pages organized.
+```
 
 frontend-assn/
 ├── src/
@@ -66,72 +80,96 @@ frontend-assn/
 ├── package.json
 └── README.md
 
-🚀 Getting Started
+```
+
+---
+
+## 🚀 Getting Started
+
 Follow these steps to set up the project locally.
 
-Clone the repository:
+1.  **Clone the repository:**
 
-git clone https://github.com/Shewale41/uzence-frontend-assignment
-cd frontend-assn
+    ```
+    git clone https://github.com/Shewale41/uzence-frontend-assignment
+    cd frontend-assn
+    ```
 
-Install dependencies:
+2.  **Install dependencies:**
 
-npm install
+    ```
+    npm install
+    ```
 
-Run the demo application:
+3.  **Run the demo application:**
 
-npm run dev
+    ```
+    npm run dev
+    ```
 
-This will start the Vite development server. You can view the demo at http://localhost:5173/.
+    This will start the Vite development server. You can view the demo at `http://localhost:5173/`.
 
-Run Storybook:
+4.  **Run Storybook:**
 
-npm run storybook
+    ```
+    npm run storybook
+    ```
 
-This will launch Storybook at http://localhost:6006/, where you can view and interact with each component in isolation.
+    This will launch Storybook at `http://localhost:6006/`, where you can view and interact with each component in isolation.
 
-📄 Component Documentation & Code Explanation
-InputField.tsx
+---
+
+## 📄 Component Documentation & Code Explanation
+
+### `InputField.tsx`
+
 This component is a text input built to be highly configurable.
 
-Props: The component accepts props defined by the InputFieldProps interface, including value, label, variant, size, and various state-related props (invalid, disabled, etc.).
+* **Props:** The component accepts props defined by the `InputFieldProps` interface, including `value`, `label`, `variant`, `size`, and various state-related props (`invalid`, `disabled`, etc.).
 
-Logic:
+* **Logic:**
 
-It uses useState to manage the password visibility toggle.
+  * It uses `useState` to manage the password visibility toggle.
 
-The clear button is conditionally rendered based on the value prop.
+  * The clear button is conditionally rendered based on the `value` prop.
 
-Class names are dynamically applied using string templates based on the variant, size, and state props to apply the correct Tailwind styles.
+  * Class names are dynamically applied using string templates based on the `variant`, `size`, and state props to apply the correct Tailwind styles.
 
-DataTable.tsx
-This component is a generic table that can display any data that matches the provided columns prop.
+### `DataTable.tsx`
 
-Props: The DataTableProps interface defines props for the data array, columns configuration, and state props (loading, selectable).
+This component is a generic table that can display any data that matches the provided `columns` prop.
 
-Logic:
+* **Props:** The `DataTableProps` interface defines props for the `data` array, `columns` configuration, and state props (`loading`, `selectable`).
 
-It uses useState to manage the sorting key, sorting direction, and selected rows.
+* **Logic:**
 
-The data is sorted in memory using the native Array.sort() method, which is triggered when a sortable column header is clicked.
+  * It uses `useState` to manage the sorting key, sorting direction, and selected rows.
 
-Conditional rendering is used to display the loading spinner or an empty state message when the data is not available.
+  * The data is sorted in memory using the native `Array.sort()` method, which is triggered when a sortable column header is clicked.
 
-Row selection logic handles both single row clicks and a "select all" checkbox.
+  * Conditional rendering is used to display the loading spinner or an empty state message when the data is not available.
 
-🌐 Live Demos
-Live Demo (Vercel/Netlify): [https://uzence-frontend-assignment-three.vercel.app]
+  * Row selection logic handles both single row clicks and a "select all" checkbox.
+
+---
+
+## 🌐 Live Demos
+
+* **Live Demo (Vercel/Netlify):** https://uzence-frontend-assignment-three.vercel.app
 
 
-💡 My Approach and Future Improvements
+---
+
+## 💡 My Approach and Future Improvements
+
 My primary goal was to create components that are not only functional but also modular and easy to maintain. I used TypeScript to ensure strong typing and minimize bugs, and Tailwind CSS for rapid, utility-first styling.
 
-Potential Future Improvements:
+**Potential Future Improvements:**
 
-Accessibility (A11y): Add more comprehensive ARIA attributes and keyboard navigation support.
+* **Accessibility (A11y):** Add more comprehensive ARIA attributes and keyboard navigation support.
 
-Testing: Expand the test suite with more unit and integration tests using tools like Jest and React Testing Library.
+* **Testing:** Expand the test suite with more unit and integration tests using tools like Jest and React Testing Library.
 
-Customization: Allow for more advanced customization, such as custom renderers for table cells or different icon sets.
+* **Customization:** Allow for more advanced customization, such as custom renderers for table cells or different icon sets.
 
-Pagination: Implement client-side or server-side pagination for large datasets in the DataTable.
+* **Pagination:** Implement client-side or server-side pagination for large datasets in the `DataTable`.
